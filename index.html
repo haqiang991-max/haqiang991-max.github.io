@@ -162,6 +162,35 @@
       .g-cell p{ margin:6px 0 2px; font-size:12.5px; line-height:1.6; color:var(--ink2); }
       .g-note{ font-size:12px; color:var(--ink2); padding:10px 2px 12px; line-height:1.7; }
 
+      /* ---------- section headings ---------- */
+      .sec-head{ position:relative; text-align:center; overflow:hidden; padding:30px 10px 24px; margin:2px 0; }
+      .sec-head .wm{
+        position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+        font-family:"Noto Serif SC",serif; font-weight:900; text-transform:uppercase;
+        font-size:clamp(52px,10.5vw,104px); letter-spacing:.12em; white-space:nowrap;
+        color:var(--gold); opacity:.07; pointer-events:none; user-select:none;
+      }
+      .sec-head h2{
+        position:relative; margin:0; font-family:"Noto Serif SC",serif; font-weight:900;
+        font-size:clamp(20px,3.2vw,25px); letter-spacing:.34em; text-transform:uppercase;
+        color:var(--ink); line-height:1.5;
+      }
+      .sec-head h2 > span{ margin-right:-.34em; }
+      .sec-head h2::before, .sec-head h2::after{
+        content:""; display:block; width:58px; height:1px; background:var(--gold); margin:0 auto;
+      }
+      .sec-head h2::before{ margin-bottom:13px; }
+      .sec-head h2::after{ margin-top:13px; }
+      .grades .sec-head{ padding:8px 4px 12px; margin:0 0 6px; }
+      .grades .sec-head .wm{ font-size:clamp(40px,8vw,76px); }
+      @media (max-width:640px){
+        .sec-head{ padding:24px 6px 18px; }
+        .sec-head h2{ letter-spacing:.18em; font-size:20px; }
+        .sec-head h2 > span{ margin-right:-.18em; }
+        .sec-head .wm{ font-size:clamp(40px,13vw,64px); }
+        .grades .sec-head .wm{ font-size:clamp(36px,11vw,56px); }
+      }
+
       footer{ max-width:1060px; margin:0 auto; padding:0 20px 44px; color:var(--ink2); font-size:12.5px; line-height:1.9; }
       footer .warn{ color:var(--red); font-weight:700; }
 
@@ -260,11 +289,19 @@
 
       <article class="featured" id="featured" tabindex="0" role="button" aria-label="打开今日推荐笔记"></article>
 
+      <div class="sec-head">
+        <span class="wm" aria-hidden="true">COGNAC NOTES</span>
+        <h2 class="serif"><span>干邑笔记</span></h2>
+      </div>
+
       <main class="feed" id="feed"></main>
       <div class="empty" id="empty" hidden>没有找到匹配的笔记。<br/>换个关键词试试，比如「XO」「产区」「储存」。</div>
 
       <section class="grades" aria-label="干邑等级速查">
-        <h2 class="serif">等级速查表</h2>
+        <div class="sec-head">
+          <span class="wm" aria-hidden="true">GRADES</span>
+          <h2 class="serif"><span>等级速查表</span></h2>
+        </div>
         <p class="lede">干邑的等级看的是调配中<strong>最年轻</strong>那桶生命之水的橡木桶陈年时间——这是全篇笔记都会用到的地基，先存好。</p>
         <div class="g-row">
           <div class="g-cell"><b>VS</b><span class="yrs">≥ 2 年</span><p>Very Special。年轻、果香冲，适合调酒和入门尝鲜。</p></div>
